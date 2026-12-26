@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>今天学：头发 · 国际版儿童中文课件</title>
+<style>
+  :root {
+    --bg: #FFF9F0;
+    --bg-soft: #FFF2DE;
+    --card: #FFFFFF;
+    --orange: #FF6B4A;
+    --orange-dark: #E85232;
+    --orange-soft: #FFE4DC;
+    --teal: #1F4E5F;
+    --teal-soft: #E5F1F3;
+    --yellow: #FFD166;
+    --yellow-soft: #FFF3CC;
+    --mint: #3FB9A6;
+    --mint-soft: #E0F6F2;
+    --purple: #7C58D6;
+    --purple-soft: #F2ECFF;
+    --muted: #6C7D85;
+    --border: #F0DFCA;
+    --shadow: 0 12px 32px rgba(31, 78, 95, 0.08);
+    --shadow-lg: 0 18px 42px rgba(31, 78, 95, 0.13);
+
+    /* Pinyin tone colors */
+    --t1: #0E8A96; /* 1st tone: teal */
+    --t2: #E04F33; /* 2nd tone: red-orange */
+    --t3: #2A9656; /* 3rd tone: green */
+    --t4: #2A6FD1; /* 4th tone: blue */
+    --t0: #8D9DA4; /* neutral tone: soft muted gray */
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--teal);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(255, 209, 102, 0.22) 0, rgba(255, 209, 102, 0) 26%),
+      radial-gradient(circle at 92% 88%, rgba(255, 107, 74, 0.14) 0, rgba(255, 107, 74, 0) 28%),
+      radial-gradient(circle at 88% 14%, rgba(63, 185, 166, 0.14) 0, rgba(63, 185, 166, 0) 24%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.focus-mode .topbar {
+    opacity: 0.78;
+    padding: 6px 14px;
+  }
+  body.focus-mode .topbar:hover { opacity: 1; }
+
+  /* Global toggle visibility */
+  body.hide-pinyin rt { display: none; }
+  body.hide-en .en-text { display: none !important; }
+
+  /* Level 1 (Basic) vs Level 2 (Advanced) */
+  body.level-1 .lvl-2 { display: none !important; }
+  body.level-2 .lvl-1 { display: none !important; }
+
+  /* Top compact toolbar */
+  .topbar {
+    height: 54px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    background: rgba(255, 249, 240, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(240, 223, 202, 0.8);
+    z-index: 30;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .brand-dot {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: var(--orange);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 13px;
+    box-shadow: 0 4px 10px rgba(255, 107, 74, 0.3);
+  }
+  .intl-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--purple-soft);
+    color: var(--purple);
+    border: 1px solid #D9C9FF;
+  }
+
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    background: rgba(255, 255, 255, 0.76);
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .dot-btn {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: #E2D1BC;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .dot-btn:hover { background: #F4A28C; transform: scale(1.2); }
+  .dot-btn.active { width: 24px; background: var(--orange); }
+  .dot-btn.done { background: var(--mint); }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .ctrl-btn {
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--teal);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .ctrl-btn:hover { border-color: var(--orange); transform: translateY(-1px); }
+  .ctrl-btn.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .ctrl-btn.lvl-btn {
+    background: var(--purple-soft);
+    border-color: #CEB8FF;
+    color: var(--purple);
+  }
+  .ctrl-btn.lvl-btn.adv {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+  .ctrl-btn.sound-on {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    color: var(--orange-dark);
+  }
+  .ctrl-kbd {
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(31, 78, 95, 0.1);
+    font-family: ui-monospace, monospace;
+  }
+  .ctrl-btn.on .ctrl-kbd, .ctrl-btn.lvl-btn.adv .ctrl-kbd {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  /* Main stage */
+  .stage-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 62px 12px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 74px;
+    border-radius: 23px;
+    border: 2px solid var(--border);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--teal);
+    font-size: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 20;
+    user-select: none;
+  }
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+    transform: translateY(-50%) scale(1.06);
+  }
+  .nav-arrow:disabled { opacity: 0.28; cursor: default; }
+  .nav-prev { left: 10px; }
+  .nav-next { right: 10px; }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1060px;
+    height: 100%;
+    max-height: 690px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    animation: slideFade 0.32s ease;
+    position: relative;
+  }
+  .slide.active { display: flex; }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .step-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    background: var(--yellow-soft);
+    border: 1.5px solid #F6D87B;
+    color: #7D5A00;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .step-tag.teal { background: var(--teal-soft); border-color: #B4D7DF; color: var(--teal); }
+  .step-tag.mint { background: var(--mint-soft); border-color: #A5E4DA; color: #166A5D; }
+  .step-tag.orange { background: var(--orange-soft); border-color: #FFC0B0; color: var(--orange-dark); }
+
+  /* Ruby Pinyin Styling with special neutral tone visual cue */
+  ruby {
+    ruby-align: center;
+    ruby-position: over;
+    margin: 0 0.04em;
+  }
+  rt {
+    font-size: 0.42em;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    padding-bottom: 2px;
+    user-select: none;
+  }
+  rt.t1 { color: var(--t1); }
+  rt.t2 { color: var(--t2); }
+  rt.t3 { color: var(--t3); }
+  rt.t4 { color: var(--t4); }
+  rt.t0 {
+    color: var(--t0);
+    font-size: 0.34em; /* slightly smaller for light/neutral tone */
+    font-weight: 600;
+    opacity: 0.9;
+  }
+  ruby.neutral-char {
+    opacity: 0.88;
+  }
+
+  /* Word-level English micro badge */
+  .kw-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #F4EFE8;
+    border: 1px solid #E5D9C8;
+    color: #5C6F77;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+  }
+  .neutral-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #F2F5F7;
+    border: 1.5px dashed #C7D4DA;
+    color: #64767E;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  /* Slow breakdown button (0.7x) */
+  .slow-btn {
+    border: 1.5px solid #B6DFD7;
+    background: #EDF9F6;
+    color: #146357;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.18s ease;
+  }
+  .slow-btn:hover {
+    background: #DCF3EE;
+    transform: translateY(-1px);
+  }
+  .slow-btn.playing {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(63, 185, 166, 0.35);
+  }
+
+  .speakable {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 20px;
+    padding: 5px 14px;
+    transition: transform 0.16s ease, background 0.16s ease;
+  }
+  .speakable:hover { background: rgba(255, 107, 74, 0.08); transform: scale(1.02); }
+  .speakable:active { transform: scale(0.98); }
+
+  .speaker-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    display: inline-grid;
+    place-items: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    border: 1.5px solid #FFC2B3;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 6vw, 66px);
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1.35;
+    text-align: center;
+    margin: 0;
+  }
+  .sentence-big {
+    font-size: clamp(30px, 4.4vw, 50px);
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1.45;
+    text-align: center;
+    margin: 0;
+  }
+  .word-big {
+    font-size: clamp(28px, 3.8vw, 42px);
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1.4;
+    text-align: center;
+  }
+  .en-text {
+    font-size: clamp(15px, 1.9vw, 20px);
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Cover */
+  .cover-card {
+    background: var(--card);
+    border: 2.5px solid var(--border);
+    border-radius: 36px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1.08fr 0.96fr;
+    align-items: center;
+    padding: 22px 34px;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+    z-index: 2;
+  }
+  .cover-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .cover-bubu {
+    width: min(360px, 95%);
+    height: auto;
+    filter: drop-shadow(0 16px 24px rgba(31, 78, 95, 0.1));
+  }
+  .start-btn {
+    margin-top: 4px;
+    border: none;
+    background: var(--orange);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    padding: 13px 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(255, 107, 74, 0.36);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+  }
+  .start-btn:hover { background: var(--orange-dark); transform: translateY(-2px) scale(1.04); }
+
+  /* Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+  }
+  .compare-vs {
+    align-self: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--teal);
+    font-weight: 900;
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #fff;
+    box-shadow: var(--shadow);
+  }
+  .compare-card {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 30px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 0;
+  }
+  .compare-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+  .compare-card.spotlight {
+    border-color: var(--orange);
+    background: #FFFDF9;
+    box-shadow: 0 20px 44px rgba(255, 107, 74, 0.22);
+    transform: scale(1.04);
+    z-index: 4;
+  }
+  .compare-card.dimmed { opacity: 0.62; transform: scale(0.95); }
+  .compare-svg { width: 100%; max-width: 280px; height: auto; flex: 1; min-height: 170px; }
+
+  /* Hero Card (Slides 4-8) */
+  .hero-card {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-top-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-visual {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+  .hero-svg { height: 100%; max-height: 315px; width: auto; max-width: 100%; }
+  .vocab-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--orange-soft);
+    border: 2px solid #FFC0B0;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: clamp(19px, 2.3vw, 25px);
+    font-weight: 900;
+    color: var(--orange-dark);
+    cursor: pointer;
+  }
+  .tpr-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--mint-soft);
+    border: 2px dashed var(--mint);
+    color: #146357;
+    font-size: clamp(12.5px, 1.55vw, 15px);
+    font-weight: 800;
+    text-align: center;
+  }
+  .hero-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+  }
+
+  /* Quiz slide (Slide 9) */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .quiz-tabs { display: flex; gap: 6px; }
+  .quiz-tab {
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--teal);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .quiz-tab.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .quiz-tab.solved { background: var(--mint-soft); border-color: var(--mint); color: #146357; }
+  .listen-toggle {
+    border: 2px solid #CEB8FF;
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .listen-toggle.on {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+
+  .quiz-body {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+  .quiz-classic-grid {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+  .quiz-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .quiz-svg { width: 100%; max-width: 310px; max-height: 300px; height: auto; }
+  .quiz-options { display: flex; flex-direction: column; gap: 14px; }
+  .quiz-opt-btn {
+    border: 3px solid var(--border);
+    background: #FFFDF9;
+    border-radius: 24px;
+    padding: 14px 20px;
+    font-size: clamp(24px, 3vw, 35px);
+    font-weight: 900;
+    color: var(--teal);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .quiz-opt-btn:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .quiz-opt-btn.correct { background: var(--mint-soft); border-color: var(--mint); color: #0F6558; animation: popBounce 0.45s ease; }
+  .quiz-opt-btn.wrong { background: #FFF0EC; border-color: #FF8C73; animation: wobble 0.4s ease; }
+
+  /* Listening Mode (choose picture!) */
+  .listen-play-btn {
+    border: none;
+    background: var(--purple);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 10px 26px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(124, 88, 214, 0.3);
+    transition: transform 0.18s;
+  }
+  .listen-play-btn:hover { transform: scale(1.04); }
+  .listen-pic-grid {
+    width: 100%;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    min-height: 0;
+  }
+  .listen-pic-card {
+    border: 3px solid var(--border);
+    background: #FFFDF9;
+    border-radius: 26px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: var(--shadow);
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .listen-pic-card:hover { border-color: var(--purple); transform: translateY(-3px); }
+  .listen-pic-card.correct { background: var(--mint-soft); border-color: var(--mint); animation: popBounce 0.45s ease; }
+  .listen-pic-card.wrong { background: #FFF0EC; border-color: #FF8C73; animation: wobble 0.4s ease; }
+  .listen-pic-svg { max-height: 220px; width: auto; max-width: 100%; }
+
+  .quiz-feedback {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--orange-dark);
+  }
+  .quiz-next-btn {
+    border: none;
+    background: var(--orange);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 6px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Slide 10: Interactive Builder + Mission Cards */
+  .builder-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mission-toggle-btn {
+    border: 2px solid #CEB8FF;
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mission-toggle-btn.on {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+  }
+  .mission-card {
+    display: none;
+    width: 100%;
+    background: linear-gradient(135deg, #F7F2FF 0%, #FFF7EE 100%);
+    border: 2.5px solid #CBB2FF;
+    border-radius: 20px;
+    padding: 7px 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 18px rgba(124, 88, 214, 0.12);
+  }
+  .mission-card.show { display: flex; }
+  .mission-text {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--teal);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mission-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .check-btn {
+    border: none;
+    background: var(--mint);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .check-btn:hover { filter: brightness(0.95); }
+  .mission-msg {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--orange-dark);
+  }
+  .mission-msg.ok { color: #127061; }
+
+  .builder-layout {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 0.96fr 1.16fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .builder-stage {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .builder-svg { width: 100%; max-width: 315px; max-height: 270px; height: auto; }
+  .builder-badge {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: var(--yellow-soft);
+    border: 1.5px solid #F6D87B;
+    color: #7D5A00;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .builder-panel {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 11px;
+  }
+  .picker-row { display: flex; flex-direction: column; gap: 6px; }
+  .picker-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .picker-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    border: 2px solid var(--border);
+    background: #FFFBF5;
+    color: var(--teal);
+    font-size: 15px;
+    font-weight: 800;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .chip:hover { border-color: var(--orange); transform: translateY(-1px); }
+  .chip.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(255, 107, 74, 0.28);
+    transform: scale(1.04);
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+    display: inline-block;
+  }
+  .random-btn {
+    border: 1.5px solid #D9C4FF;
+    background: #F4EEFF;
+    color: #5E39A8;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .builder-sentence-bar {
+    width: 100%;
+    background: var(--card);
+    border: 3px solid var(--orange);
+    border-radius: 24px;
+    padding: 8px 18px;
+    box-shadow: 0 8px 24px rgba(255, 107, 74, 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .builder-sentence-text {
+    font-size: clamp(22px, 3vw, 33px);
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1.45;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .page-indicator {
+    position: fixed;
+    bottom: 8px;
+    right: 14px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 25;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* SVG Micro Animations */
+  .anim-wave { transform-origin: 96px 262px; animation: wavePaw 1.6s ease-in-out infinite; }
+  @keyframes wavePaw { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+  .anim-bubble { animation: bubbleFloat 2.8s ease-in-out infinite; }
+  .anim-bubble-2 { animation: bubbleFloat 2.2s ease-in-out 0.6s infinite; }
+  @keyframes bubbleFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.08); } }
+  .anim-wind { animation: windDash 0.9s linear infinite; }
+  @keyframes windDash { 0% { stroke-dashoffset: 36; opacity: 0.35; } 50% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }
+  .anim-comb { transform-origin: 265px 140px; animation: combMove 1.4s ease-in-out infinite; }
+  @keyframes combMove { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-10px,14px) rotate(-14deg); } }
+  .anim-snip { transform-origin: 260px 168px; animation: snipMove 1.1s ease-in-out infinite; }
+  @keyframes snipMove { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-18deg); } }
+  .anim-bird { animation: birdBob 1.8s ease-in-out infinite; transform-origin: 215px 62px; }
+  @keyframes birdBob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(5deg); } }
+  @keyframes popBounce { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @keyframes wobble { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+  @media (max-width: 860px) {
+    .brand span, .intl-pill, .ctrl-kbd { display: none; }
+    .ctrl-btn { padding: 4px 7px; font-size: 11px; }
+    .progress-dots { gap: 4px; padding: 3px 6px; }
+    .dot-btn { width: 8px; height: 8px; }
+    .dot-btn.active { width: 16px; }
+    .stage-wrap { padding: 8px 42px 10px; }
+    .nav-arrow { width: 32px; height: 56px; font-size: 22px; }
+    .nav-prev { left: 4px; }
+    .nav-next { right: 4px; }
+    .cover-card, .quiz-classic-grid, .builder-layout {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .cover-left { align-items: center; text-align: center; }
+    .cover-bubu { max-width: 220px; }
+    .compare-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .compare-vs { display: none; }
+    .builder-svg { max-height: 170px; }
+    .chip { font-size: 13px; padding: 5px 10px; }
+  }
+</style>
+</head>
+<body class="hide-en level-1">
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Compact Top Toolbar -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-dot">🐻</div>
+    <span>布布学中文</span>
+    <span class="intl-pill">国际版</span>
+  </div>
+
+  <nav class="progress-dots" id="progress-dots" aria-label="幻灯片进度"></nav>
+
+  <div class="controls">
+    <button class="ctrl-btn lvl-btn" id="btn-level" title="切换基础/进阶难度 (快捷键 L)">
+      <span id="level-label">基础 L1</span> <span class="ctrl-kbd">L</span>
+    </button>
+    <button class="ctrl-btn on" id="btn-pinyin" title="切换拼音 (快捷键 P)">
+      拼音 <span class="ctrl-kbd">P</span>
+    </button>
+    <button class="ctrl-btn" id="btn-en" title="切换整句英文 (快捷键 E)">
+      英文 <span class="ctrl-kbd">E</span>
+    </button>
+    <button class="ctrl-btn sound-on" id="btn-sound" title="全局朗读与音效开关">
+      <span id="sound-icon">🔊</span>
+    </button>
+    <button class="ctrl-btn" id="btn-full" title="全屏专注模式 (快捷键 F)">
+      全屏 <span class="ctrl-kbd">F</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage-wrap">
+  <button class="nav-arrow nav-prev" id="btn-prev" aria-label="上一页">‹</button>
+  <button class="nav-arrow nav-next" id="btn-next" aria-label="下一页">›</button>
+
+  <!-- Slide 1: Cover -->
+  <section class="slide active" data-slide="0">
+    <div class="cover-card">
+      <div class="cover-left">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="step-tag">✨ 儿童中文互动绘本课</span>
+          <span class="kw-badge">hair</span>
+        </div>
+        <div class="speakable" data-speak="今天学，头发" style="padding-left:0;">
+          <h1 class="hero-title" id="s1-title"></h1>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="neutral-note">💡 <strong>fa</strong> = light &amp; short tone (轻声)</span>
+          <button class="slow-btn" data-slow="s1">🐢 慢读拆音</button>
+        </div>
+        <div class="en-text" style="text-align:left;">Today's topic: hair (tóufa)</div>
+        <button class="start-btn" id="btn-start">开始上课 <span>→</span></button>
+      </div>
+      <div class="cover-right" id="s1-art"></div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Contrast 1 -->
+  <section class="slide" data-slide="1">
+    <span class="step-tag orange">第 1 步 · 夸张对比认词 ①</span>
+    <div class="compare-grid">
+      <div class="compare-card" id="s2-left" data-speak="长头发">
+        <div id="s2-art-left" style="width:100%; display:flex; justify-content:center;"></div>
+        <div class="speakable">
+          <div class="word-big" id="s2-word-left"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <span class="kw-badge">long</span>
+        <div class="en-text">long hair</div>
+      </div>
+      <div class="compare-vs">VS</div>
+      <div class="compare-card" id="s2-right" data-speak="短头发">
+        <div id="s2-art-right" style="width:100%; display:flex; justify-content:center;"></div>
+        <div class="speakable">
+          <div class="word-big" id="s2-word-right"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <span class="kw-badge">short</span>
+        <div class="en-text">short hair</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Contrast 2 -->
+  <section class="slide" data-slide="2">
+    <span class="step-tag orange">第 1 步 · 夸张对比认词 ②</span>
+    <div class="compare-grid">
+      <div class="compare-card" id="s3-left" data-speak="黑头发">
+        <div id="s3-art-left" style="width:100%; display:flex; justify-content:center;"></div>
+        <div class="speakable">
+          <div class="word-big" id="s3-word-left"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <span class="kw-badge">black</span>
+        <div class="en-text">black hair</div>
+      </div>
+      <div class="compare-vs">VS</div>
+      <div class="compare-card" id="s3-right" data-speak="彩虹头发">
+        <div id="s3-art-right" style="width:100%; display:flex; justify-content:center;"></div>
+        <div class="speakable">
+          <div class="word-big" id="s3-word-right"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <span class="kw-badge">rainbow</span>
+        <div class="en-text">rainbow hair</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Morning Messy -->
+  <section class="slide" data-slide="3">
+    <span class="step-tag teal">第 2 步 · 故事串联（早上起床）</span>
+    <div class="hero-card">
+      <div class="hero-top-row">
+        <span class="kw-badge">messy</span>
+        <button class="slow-btn" data-slow="s4">🐢 慢读拆音</button>
+      </div>
+      <div class="hero-visual" id="s4-art"></div>
+      <div class="hero-bottom">
+        <div class="speakable lvl-1" data-speak="头发乱了！">
+          <div class="sentence-big" id="s4-l1"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="speakable lvl-2" data-speak="早上起床，头发乱了！">
+          <div class="sentence-big" id="s4-l2"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="en-text lvl-1">Messy hair!</div>
+        <div class="en-text lvl-2">Waking up in the morning, my hair is messy!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Comb Hair -->
+  <section class="slide" data-slide="4">
+    <span class="step-tag teal">第 2 步 · 动作 ①</span>
+    <div class="hero-card">
+      <div class="hero-top-row">
+        <div class="vocab-chip" data-speak="梳头发" id="s5-vocab"></div>
+        <span class="kw-badge">comb</span>
+        <button class="slow-btn" data-slow="s5">🐢 慢读拆音</button>
+      </div>
+      <div class="hero-visual" id="s5-art"></div>
+      <div class="hero-bottom">
+        <div class="speakable lvl-1" data-speak="梳头发！">
+          <div class="sentence-big" id="s5-l1"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="speakable lvl-2" data-speak="我梳头发。">
+          <div class="sentence-big" id="s5-l2"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="en-text lvl-1">Comb hair!</div>
+        <div class="en-text lvl-2">I comb my hair.</div>
+        <div class="tpr-tip">🪄 假装拿梳子梳 3 下 · Pretend to comb 3 times!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Wash Hair -->
+  <section class="slide" data-slide="5">
+    <span class="step-tag teal">第 2 步 · 动作 ②</span>
+    <div class="hero-card">
+      <div class="hero-top-row">
+        <div class="vocab-chip" data-speak="洗头发" id="s6-vocab"></div>
+        <span class="kw-badge">wash</span>
+        <button class="slow-btn" data-slow="s6">🐢 慢读拆音</button>
+      </div>
+      <div class="hero-visual" id="s6-art"></div>
+      <div class="hero-bottom">
+        <div class="speakable lvl-1" data-speak="洗头发！">
+          <div class="sentence-big" id="s6-l1"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="speakable lvl-2" data-speak="布布洗头发。">
+          <div class="sentence-big" id="s6-l2"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="en-text lvl-1">Wash hair!</div>
+        <div class="en-text lvl-2">Bubu washes his hair.</div>
+        <div class="tpr-tip">🫧 双手搓搓泡泡 · Rub soapy bubbles!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Blow-dry Hair -->
+  <section class="slide" data-slide="6">
+    <span class="step-tag teal">第 2 步 · 动作 ③</span>
+    <div class="hero-card">
+      <div class="hero-top-row">
+        <div class="vocab-chip" data-speak="吹头发" id="s7-vocab"></div>
+        <span class="kw-badge">blow</span>
+        <button class="slow-btn" data-slow="s7">🐢 慢读拆音</button>
+      </div>
+      <div class="hero-visual" id="s7-art"></div>
+      <div class="hero-bottom">
+        <div class="speakable lvl-1" data-speak="吹头发！">
+          <div class="sentence-big" id="s7-l1"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="speakable lvl-2" data-speak="妈妈帮我吹头发。">
+          <div class="sentence-big" id="s7-l2"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="en-text lvl-1">Blow-dry hair!</div>
+        <div class="en-text lvl-2">Mom helps me blow-dry my hair.</div>
+        <div class="tpr-tip">💨 呼呼呼，吹干头发 · Whoosh, blow-dry your hair!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Cut Hair -->
+  <section class="slide" data-slide="7">
+    <span class="step-tag teal">第 2 步 · 动作 ④</span>
+    <div class="hero-card">
+      <div class="hero-top-row">
+        <div class="vocab-chip" data-speak="剪头发" id="s8-vocab"></div>
+        <span class="kw-badge">cut</span>
+        <button class="slow-btn" data-slow="s8">🐢 慢读拆音</button>
+      </div>
+      <div class="hero-visual" id="s8-art"></div>
+      <div class="hero-bottom">
+        <div class="speakable lvl-1" data-speak="剪头发！">
+          <div class="sentence-big" id="s8-l1"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="speakable lvl-2" data-speak="头发长了，去剪头发。">
+          <div class="sentence-big" id="s8-l2"></div>
+          <span class="speaker-icon">🔊</span>
+        </div>
+        <div class="en-text lvl-1">Cut hair!</div>
+        <div class="en-text lvl-2">My hair got long, time to get a haircut.</div>
+        <div class="tpr-tip">✂️ 比出小剪刀咔嚓咔嚓 · Snip snip with finger scissors!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Quiz + Listening Mode -->
+  <section class="slide" data-slide="8">
+    <div class="quiz-header">
+      <span class="step-tag mint">第 3 步 · 二选一猜猜看</span>
+      <div class="quiz-tabs" id="quiz-tabs"></div>
+      <button class="listen-toggle" id="btn-listen-mode" title="切换纯听力猜图模式">
+        👂 先听声音猜
+      </button>
+    </div>
+    <div class="speakable" id="s9-prompt-wrap" data-speak="看图猜一猜，他在干什么？">
+      <div class="word-big" id="s9-title" style="font-size:clamp(22px,3vw,32px);"></div>
+      <span class="speaker-icon">🔊</span>
+    </div>
+    <div class="quiz-body" id="quiz-body"></div>
+  </section>
+
+  <!-- Slide 10: Interactive Builder + Mission Cards -->
+  <section class="slide" data-slide="9">
+    <div class="builder-top-bar">
+      <span class="step-tag orange">第 4 步 · 帮布布选发型造句</span>
+      <button class="mission-toggle-btn" id="btn-mission">🎯 小任务卡</button>
+    </div>
+
+    <div class="mission-card" id="mission-card">
+      <div class="mission-text" id="mission-text"></div>
+      <div class="mission-actions">
+        <button class="slow-btn" id="btn-mission-speak">🔊 听任务</button>
+        <button class="check-btn" id="btn-mission-check">检查答案</button>
+        <button class="random-btn" id="btn-mission-next">换一个</button>
+      </div>
+      <div class="mission-msg" id="mission-msg"></div>
+    </div>
+
+    <div class="builder-layout">
+      <div class="builder-stage">
+        <span class="builder-badge" id="builder-preview-tag">布布的新造型</span>
+        <div id="builder-art" style="width:100%; display:flex; justify-content:center;"></div>
+      </div>
+      <div class="builder-panel">
+        <div class="picker-row">
+          <div class="picker-label">
+            <span>① 选颜色 <span class="kw-badge" style="font-size:11px; padding:1px 7px;">color</span></span>
+            <button class="random-btn" id="btn-random">🎲 随机惊喜</button>
+          </div>
+          <div class="picker-chips" id="picker-color"></div>
+        </div>
+        <div class="picker-row">
+          <div class="picker-label">
+            <span>② 选造型 <span class="kw-badge" style="font-size:11px; padding:1px 7px;">style</span></span>
+          </div>
+          <div class="picker-chips" id="picker-style"></div>
+        </div>
+        <div class="picker-row">
+          <div class="picker-label">
+            <span>③ 选动作 <span class="kw-badge" style="font-size:11px; padding:1px 7px;">action</span></span>
+          </div>
+          <div class="picker-chips" id="picker-action"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="builder-sentence-bar" id="builder-sentence-bar" title="点击朗读句子">
+      <div class="builder-sentence-text" id="builder-sentence"></div>
+      <div class="en-text" id="builder-en"></div>
+    </div>
+  </section>
+</main>
+
+<div class="page-indicator" id="page-indicator">1 / 10</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- Ruby Pinyin Helper (marks neutral tone softly) ---------- */
+  function ruby(items) {
+    return items.map(([ch, py, tone]) => {
+      if (!py) return `<span>${ch}</span>`;
+      const t = tone !== undefined && tone !== null ? tone : 0;
+      const cls = `t${t}`;
+      const rCls = t === 0 ? ' class="neutral-char"' : '';
+      return `<ruby${rCls}>${ch}<rt class="${cls}">${py}</rt></ruby>`;
+    }).join('');
+  }
+
+  /* ---------- Unified Cute Bear SVG Engine "Bubu (布布)" ---------- */
+  const HAIR_PALETTE = {
+    black:   { main: '#2B2625', dark: '#1B1717', hi: '#524947', useGrad: false },
+    yellow:  { main: '#F4BE20', dark: '#CF9606', hi: '#FFE173', useGrad: false },
+    pink:    { main: '#F06A98', dark: '#C84874', hi: '#FFA6C5', useGrad: false },
+    purple:  { main: '#8E5ED6', dark: '#673AB2', hi: '#C2A0F5', useGrad: false },
+    rainbow: { main: 'url(#bubuRainbow)', dark: '#6B48B8', hi: '#FFFFFF', useGrad: true }
+  };
+
+  let svgCounter = 0;
+
+  function renderBubuSVG({
+    hairColor = 'black',
+    hairStyle = 'ahoge',
+    action = 'none',
+    mood = 'happy',
+    className = ''
+  } = {}) {
+    const uid = ++svgCounter;
+    const p = HAIR_PALETTE[hairColor] || HAIR_PALETTE.black;
+    const fillMain = p.useGrad ? `url(#rb-${uid})` : p.main;
+    const fillDark = p.useGrad ? `url(#rbd-${uid})` : p.dark;
+    const strokeHair = p.useGrad ? '#5E3D96' : p.dark;
+    const hairTransform = action === 'blow' ? 'transform="translate(-10,-3) skewX(9)"' : '';
+
+    let backHair = '';
+    if (hairStyle === 'long') {
+      backHair = `
+        <g ${hairTransform}>
+          <path d="M98,125 C64,152 46,238 66,315 C84,328 112,324 128,308 L138,220 L222,220 L232,308 C248,324 276,328 294,315 C314,238 296,152 262,125 Z"
+                fill="${fillMain}" stroke="${strokeHair}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M84,185 C74,235 78,275 88,305" fill="none" stroke="${p.hi}" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+          <path d="M276,185 C286,235 282,275 272,305" fill="none" stroke="${p.hi}" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+        </g>`;
+    } else if (hairStyle === 'curly') {
+      backHair = `
+        <g ${hairTransform}>
+          <circle cx="92" cy="148" r="34" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="80" cy="186" r="30" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="94" cy="222" r="26" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="268" cy="148" r="34" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="280" cy="186" r="30" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="266" cy="222" r="26" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="132" cy="100" r="32" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="180" cy="86" r="36" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="228" cy="100" r="32" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+        </g>`;
+    } else if (hairStyle === 'messy') {
+      backHair = `
+        <g ${hairTransform}>
+          <path d="M100,130 L64,108 L92,150 L48,162 L88,186 L62,218 L108,208
+                   L252,208 L298,218 L272,186 L312,162 L268,150 L296,108 L260,130
+                   L258,76 L218,100 L196,52 L170,96 L138,58 L128,102 L86,78 Z"
+                fill="${fillMain}" stroke="${strokeHair}" stroke-width="4" stroke-linejoin="round"/>
+        </g>`;
+    }
+
+    let frontHair = '';
+    if (hairStyle === 'ahoge') {
+      frontHair = `
+        <g ${hairTransform}>
+          <path d="M174,106 C158,64 198,42 204,70 C208,86 190,94 185,106" fill="none" stroke="${strokeHair}" stroke-width="8" stroke-linecap="round"/>
+          <path d="M174,106 C158,64 198,42 204,70 C208,86 190,94 185,106" fill="none" stroke="${fillMain}" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M148,118 C164,102 196,102 212,118 C198,128 162,128 148,118 Z" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+        </g>`;
+    } else if (hairStyle === 'long') {
+      frontHair = `
+        <g ${hairTransform}>
+          <path d="M100,152 C104,96 256,96 260,152 C240,130 220,138 198,150 C178,136 146,136 126,152 C116,144 106,146 100,152 Z"
+                fill="${fillMain}" stroke="${strokeHair}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M138,116 C160,104 198,104 220,116" fill="none" stroke="${p.hi}" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+          <path d="M106,142 C96,178 96,216 108,246" fill="none" stroke="${fillDark}" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+        </g>`;
+    } else if (hairStyle === 'short') {
+      frontHair = `
+        <g ${hairTransform}>
+          <path d="M106,148 C108,90 252,90 254,148 C242,130 226,138 214,126 C202,138 186,124 176,136 C162,124 146,138 134,126 C122,138 112,136 106,148 Z"
+                fill="${fillMain}" stroke="${strokeHair}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M145,112 C164,102 194,102 212,110" fill="none" stroke="${p.hi}" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+        </g>`;
+    } else if (hairStyle === 'curly') {
+      frontHair = `
+        <g ${hairTransform}>
+          <circle cx="122" cy="128" r="24" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="152" cy="116" r="25" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="182" cy="112" r="26" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="212" cy="116" r="25" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <circle cx="238" cy="128" r="24" fill="${fillMain}" stroke="${strokeHair}" stroke-width="3.5"/>
+          <path d="M145,112 C152,104 162,106 159,115" fill="none" stroke="${p.hi}" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+          <path d="M196,108 C204,100 214,103 210,112" fill="none" stroke="${p.hi}" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+        </g>`;
+    } else if (hairStyle === 'messy') {
+      frontHair = `
+        <g ${hairTransform}>
+          <path d="M98,144 L116,118 L134,136 L146,104 L166,132 L180,96 L198,132 L218,104 L228,134 L246,116 L262,144
+                   C242,126 218,138 198,128 C178,142 152,126 128,138 C116,132 106,136 98,144 Z"
+                fill="${fillMain}" stroke="${strokeHair}" stroke-width="4" stroke-linejoin="round"/>
+        </g>`;
+    }
+
+    let eyesAndMouth = '';
+    if (mood === 'laugh') {
+      eyesAndMouth = `
+        <path d="M138,176 Q149,165 160,176" fill="none" stroke="#3A2618" stroke-width="5" stroke-linecap="round"/>
+        <path d="M200,176 Q211,165 222,176" fill="none" stroke="#3A2618" stroke-width="5" stroke-linecap="round"/>
+        <path d="M164,205 Q180,224 196,205 Z" fill="#FF6B6B" stroke="#3A2618" stroke-width="3.5" stroke-linejoin="round"/>`;
+    } else if (mood === 'surprised') {
+      eyesAndMouth = `
+        <circle cx="149" cy="176" r="10.5" fill="#2F1E14"/>
+        <circle cx="146" cy="172" r="3.6" fill="#FFFFFF"/>
+        <circle cx="211" cy="176" r="10.5" fill="#2F1E14"/>
+        <circle cx="208" cy="172" r="3.6" fill="#FFFFFF"/>
+        <ellipse cx="180" cy="211" rx="8" ry="10" fill="#E05A5A" stroke="#3A2618" stroke-width="3.5"/>`;
+    } else {
+      eyesAndMouth = `
+        <circle cx="149" cy="176" r="9.5" fill="#2F1E14"/>
+        <circle cx="146" cy="172" r="3.4" fill="#FFFFFF"/>
+        <circle cx="153" cy="179" r="1.4" fill="#FFFFFF"/>
+        <circle cx="211" cy="176" r="9.5" fill="#2F1E14"/>
+        <circle cx="208" cy="172" r="3.4" fill="#FFFFFF"/>
+        <circle cx="215" cy="179" r="1.4" fill="#FFFFFF"/>
+        <path d="M167,204 Q180,217 193,204" fill="none" stroke="#3A2618" stroke-width="4.2" stroke-linecap="round"/>`;
+    }
+
+    const bodyLayer = action === 'cut' ? `
+      <path d="M114,242 C108,292 104,328 118,334 L242,334 C256,328 252,292 246,242 C224,254 136,254 114,242 Z"
+            fill="#FFF5EE" stroke="#3A2618" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M138,248 L128,332" stroke="#FF6B4A" stroke-width="11" stroke-linecap="round"/>
+      <path d="M180,252 L180,332" stroke="#FF6B4A" stroke-width="11" stroke-linecap="round"/>
+      <path d="M222,248 L232,332" stroke="#FF6B4A" stroke-width="11" stroke-linecap="round"/>
+      <path d="M148,244 Q180,260 212,244" fill="none" stroke="#1F4E5F" stroke-width="7" stroke-linecap="round"/>`
+    : `
+      <ellipse cx="180" cy="296" rx="68" ry="56" fill="#C88A55" stroke="#3A2618" stroke-width="4"/>
+      <ellipse cx="180" cy="304" rx="44" ry="38" fill="#F8E1C4"/>
+      <path d="M126,254 Q180,270 234,254 L234,288 Q180,302 126,288 Z" fill="#FF6B4A" opacity="0.92" stroke="#3A2618" stroke-width="3.5"/>`;
+
+    const leftPaw = action === 'wave'
+      ? `<g class="anim-wave">
+           <ellipse cx="90" cy="222" rx="22" ry="30" transform="rotate(-32 90 222)" fill="#C88A55" stroke="#3A2618" stroke-width="4"/>
+           <circle cx="88" cy="216" r="8" fill="#F8E1C4"/>
+         </g>`
+      : `<ellipse cx="110" cy="284" rx="20" ry="26" transform="rotate(22 110 284)" fill="#C88A55" stroke="#3A2618" stroke-width="4"/>`;
+
+    const rightPaw = action === 'none' || action === 'wave' || action === 'nest'
+      ? `<ellipse cx="250" cy="284" rx="20" ry="26" transform="rotate(-22 250 284)" fill="#C88A55" stroke="#3A2618" stroke-width="4"/>`
+      : '';
+
+    let propLayer = '';
+    if (action === 'nest') {
+      propLayer = `
+        <g class="anim-bird">
+          <path d="M174,80 Q210,104 246,80" fill="none" stroke="#8C5A2B" stroke-width="9" stroke-linecap="round"/>
+          <path d="M180,82 Q210,98 240,82" fill="none" stroke="#B67C42" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="212" cy="64" rx="18" ry="15" fill="#4DA8DA" stroke="#1F4E5F" stroke-width="3"/>
+          <circle cx="222" cy="58" r="3" fill="#1F4E5F"/>
+          <polygon points="229,60 239,63 229,67" fill="#FFD166" stroke="#1F4E5F" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(52,58)">
+          <circle cx="0" cy="0" r="20" fill="#FFD166" stroke="#F4A236" stroke-width="3"/>
+          <path d="M0,-30 V-24 M0,24 V30 M-30,0 H-24 M24,0 H30 M-21,-21 L-17,-17 M17,17 L21,21 M21,-21 L17,-17 M-17,17 L-21,21"
+                stroke="#F4A236" stroke-width="4" stroke-linecap="round"/>
+        </g>`;
+    } else if (action === 'comb') {
+      propLayer = `
+        <g class="anim-comb">
+          <rect x="242" y="138" width="66" height="16" rx="8" transform="rotate(-24 275 146)" fill="#FF6B4A" stroke="#3A2618" stroke-width="3.5"/>
+          <path d="M242,148 L247,164 M251,144 L256,160 M260,140 L265,156 M269,136 L274,152 M278,132 L283,148"
+                stroke="#FFD166" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="302" cy="144" rx="18" ry="15" fill="#C88A55" stroke="#3A2618" stroke-width="3.5"/>
+        </g>`;
+    } else if (action === 'wash') {
+      propLayer = `
+        <g class="anim-bubble">
+          <circle cx="144" cy="100" r="20" fill="#FFFFFF" stroke="#80D4E4" stroke-width="3.5"/>
+          <circle cx="176" cy="86" r="24" fill="#FFFFFF" stroke="#80D4E4" stroke-width="3.5"/>
+          <circle cx="212" cy="98" r="20" fill="#FFFFFF" stroke="#80D4E4" stroke-width="3.5"/>
+          <circle cx="122" cy="126" r="14" fill="#FFFFFF" stroke="#80D4E4" stroke-width="3"/>
+          <circle cx="236" cy="122" r="15" fill="#FFFFFF" stroke="#80D4E4" stroke-width="3"/>
+        </g>
+        <g class="anim-bubble-2">
+          <circle cx="88" cy="108" r="11" fill="#E8FAFD" stroke="#6AC8DB" stroke-width="2.5"/>
+          <circle cx="272" cy="90" r="13" fill="#E8FAFD" stroke="#6AC8DB" stroke-width="2.5"/>
+          <circle cx="288" cy="134" r="9" fill="#E8FAFD" stroke="#6AC8DB" stroke-width="2.5"/>
+        </g>
+        <g transform="translate(274,238)">
+          <rect x="0" y="14" width="34" height="44" rx="10" fill="#4ECDC4" stroke="#1F4E5F" stroke-width="3"/>
+          <rect x="11" y="2" width="12" height="12" rx="3" fill="#FFFFFF" stroke="#1F4E5F" stroke-width="3"/>
+          <path d="M17,2 H28" stroke="#1F4E5F" stroke-width="4" stroke-linecap="round"/>
+        </g>`;
+    } else if (action === 'blow') {
+      propLayer = `
+        <g transform="translate(262,146)">
+          <rect x="18" y="22" width="18" height="46" rx="8" fill="#1F4E5F" stroke="#12323D" stroke-width="3"/>
+          <path d="M0,12 Q42,-2 62,10 Q72,18 62,28 Q42,40 0,26 Z" fill="#4ECDC4" stroke="#12323D" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="-8" y="10" width="12" height="18" rx="3" fill="#FFD166" stroke="#12323D" stroke-width="3"/>
+        </g>
+        <g fill="none" stroke="#4ECDC4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="16 20">
+          <path class="anim-wind" d="M250,154 Q224,146 204,154"/>
+          <path class="anim-wind" d="M250,168 Q218,162 192,168"/>
+          <path class="anim-wind" d="M250,182 Q226,178 208,184"/>
+        </g>`;
+    } else if (action === 'cut') {
+      propLayer = `
+        <g class="anim-snip">
+          <circle cx="294" cy="144" r="11" fill="none" stroke="#FF6B4A" stroke-width="5"/>
+          <circle cx="298" cy="172" r="11" fill="none" stroke="#FF6B4A" stroke-width="5"/>
+          <line x1="284" y1="148" x2="238" y2="168" stroke="#9BB2BC" stroke-width="7" stroke-linecap="round"/>
+          <line x1="288" y1="168" x2="238" y2="152" stroke="#CFDCE2" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="262" cy="160" r="3.5" fill="#1F4E5F"/>
+        </g>
+        <path d="M236,204 Q244,212 238,220" fill="none" stroke="${strokeHair}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M254,216 Q262,226 254,234" fill="none" stroke="${strokeHair}" stroke-width="4" stroke-linecap="round"/>`;
+    }
+
+    return `
+      <svg viewBox="0 0 360 350" class="${className}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="布布小熊">
+        <defs>
+          <linearGradient id="rb-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FF595E"/>
+            <stop offset="28%" stop-color="#FFCA3A"/>
+            <stop offset="54%" stop-color="#69C967"/>
+            <stop offset="78%" stop-color="#38A3E8"/>
+            <stop offset="100%" stop-color="#9B6EF3"/>
+          </linearGradient>
+          <linearGradient id="rbd-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#D64145"/>
+            <stop offset="50%" stop-color="#48A646"/>
+            <stop offset="100%" stop-color="#7048BA"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="180" cy="336" rx="92" ry="11" fill="#1F4E5F" opacity="0.09"/>
+        ${backHair}
+        ${bodyLayer}
+        <g>
+          <circle cx="114" cy="122" r="28" fill="#C88A55" stroke="#3A2618" stroke-width="4"/>
+          <circle cx="114" cy="124" r="15" fill="#F6C8B8"/>
+          <circle cx="246" cy="122" r="28" fill="#C88A55" stroke="#3A2618" stroke-width="4"/>
+          <circle cx="246" cy="124" r="15" fill="#F6C8B8"/>
+        </g>
+        <ellipse cx="180" cy="180" rx="82" ry="72" fill="#C88A55" stroke="#3A2618" stroke-width="4"/>
+        ${frontHair}
+        <ellipse cx="128" cy="196" rx="14" ry="8.5" fill="#FF9F99" opacity="0.65"/>
+        <ellipse cx="232" cy="196" rx="14" ry="8.5" fill="#FF9F99" opacity="0.65"/>
+        <ellipse cx="180" cy="204" rx="34" ry="25" fill="#F8E1C4"/>
+        <ellipse cx="180" cy="193" rx="12" ry="8.5" fill="#3A2618"/>
+        <ellipse cx="177" cy="190" rx="3.5" ry="2" fill="#8C6A52"/>
+        ${eyesAndMouth}
+        ${leftPaw}
+        ${rightPaw}
+        ${propLayer}
+      </svg>`;
+  }
+
+  /* ---------- Fill Static Content ---------- */
+  document.getElementById('s1-title').innerHTML = ruby([
+    ['今','jīn',1],['天','tiān',1],['学','xué',2],['：','',null],['头','tóu',2],['发','fa',0]
+  ]);
+  document.getElementById('s1-art').innerHTML = renderBubuSVG({ hairColor: 'black', hairStyle: 'ahoge', action: 'wave', mood: 'happy', className: 'cover-bubu' });
+
+  document.getElementById('s2-art-left').innerHTML = renderBubuSVG({ hairColor: 'yellow', hairStyle: 'long', mood: 'excited', className: 'compare-svg' });
+  document.getElementById('s2-word-left').innerHTML = ruby([['长','cháng',2],['头','tóu',2],['发','fa',0]]);
+  document.getElementById('s2-art-right').innerHTML = renderBubuSVG({ hairColor: 'yellow', hairStyle: 'short', mood: 'happy', className: 'compare-svg' });
+  document.getElementById('s2-word-right').innerHTML = ruby([['短','duǎn',3],['头','tóu',2],['发','fa',0]]);
+
+  document.getElementById('s3-art-left').innerHTML = renderBubuSVG({ hairColor: 'black', hairStyle: 'short', mood: 'happy', className: 'compare-svg' });
+  document.getElementById('s3-word-left').innerHTML = ruby([['黑','hēi',1],['头','tóu',2],['发','fa',0]]);
+  document.getElementById('s3-art-right').innerHTML = renderBubuSVG({ hairColor: 'rainbow', hairStyle: 'curly', mood: 'laugh', className: 'compare-svg' });
+  document.getElementById('s3-word-right').innerHTML = ruby([['彩','cǎi',3],['虹','hóng',2],['头','tóu',2],['发','fa',0]]);
+
+  // Slide 4
+  document.getElementById('s4-art').innerHTML = renderBubuSVG({ hairColor: 'black', hairStyle: 'messy', action: 'nest', mood: 'surprised', className: 'hero-svg' });
+  document.getElementById('s4-l1').innerHTML = ruby([['头','tóu',2],['发','fa',0],['乱','luàn',4],['了','le',0],['！','',null]]);
+  document.getElementById('s4-l2').innerHTML = ruby([
+    ['早','zǎo',3],['上','shang',0],['起','qǐ',3],['床','chuáng',2],['，','',null],
+    ['头','tóu',2],['发','fa',0],['乱','luàn',4],['了','le',0],['！','',null]
+  ]);
+
+  // Slide 5
+  document.getElementById('s5-vocab').innerHTML = ruby([['梳','shū',1],['头','tóu',2],['发','fa',0]]) + ' 🔊';
+  document.getElementById('s5-art').innerHTML = renderBubuSVG({ hairColor: 'black', hairStyle: 'long', action: 'comb', mood: 'happy', className: 'hero-svg' });
+  document.getElementById('s5-l1').innerHTML = ruby([['梳','shū',1],['头','tóu',2],['发','fa',0],['！','',null]]);
+  document.getElementById('s5-l2').innerHTML = ruby([['我','wǒ',3],['梳','shū',1],['头','tóu',2],['发','fa',0],['。','',null]]);
+
+  // Slide 6
+  document.getElementById('s6-vocab').innerHTML = ruby([['洗','xǐ',3],['头','tóu',2],['发','fa',0]]) + ' 🔊';
+  document.getElementById('s6-art').innerHTML = renderBubuSVG({ hairColor: 'black', hairStyle: 'curly', action: 'wash', mood: 'laugh', className: 'hero-svg' });
+  document.getElementById('s6-l1').innerHTML = ruby([['洗','xǐ',3],['头','tóu',2],['发','fa',0],['！','',null]]);
+  document.getElementById('s6-l2').innerHTML = ruby([['布','bù',4],['布','bu',0],['洗','xǐ',3],['头','tóu',2],['发','fa',0],['。','',null]]);
+
+  // Slide 7
+  document.getElementById('s7-vocab').innerHTML = ruby([['吹','chuī',1],['头','tóu',2],['发','fa',0]]) + ' 🔊';
+  document.getElementById('s7-art').innerHTML = renderBubuSVG({ hairColor: 'yellow', hairStyle: 'long', action: 'blow', mood: 'excited', className: 'hero-svg' });
+  document.getElementById('s7-l1').innerHTML = ruby([['吹','chuī',1],['头','tóu',2],['发','fa',0],['！','',null]]);
+  document.getElementById('s7-l2').innerHTML = ruby([
+    ['妈','mā',1],['妈','ma',0],['帮','bāng',1],['我','wǒ',3],['吹','chuī',1],['头','tóu',2],['发','fa',0],['。','',null]
+  ]);
+
+  // Slide 8
+  document.getElementById('s8-vocab').innerHTML = ruby([['剪','jiǎn',3],['头','tóu',2],['发','fa',0]]) + ' 🔊';
+  document.getElementById('s8-art').innerHTML = renderBubuSVG({ hairColor: 'black', hairStyle: 'short', action: 'cut', mood: 'happy', className: 'hero-svg' });
+  document.getElementById('s8-l1').innerHTML = ruby([['剪','jiǎn',3],['头','tóu',2],['发','fa',0],['！','',null]]);
+  document.getElementById('s8-l2').innerHTML = ruby([
+    ['头','tóu',2],['发','fa',0],['长','cháng',2],['了','le',0],['，','',null],
+    ['去','qù',4],['剪','jiǎn',3],['头','tóu',2],['发','fa',0],['。','',null]
+  ]);
+
+  // Slide 9 title
+  document.getElementById('s9-title').innerHTML = ruby([
+    ['看','kàn',4],['图','tú',2],['猜','cāi',1],['一','yi',0],['猜','cāi',1],['：','',null],
+    ['他','tā',1],['在','zài',4],['干','gàn',4],['什','shén',2],['么','me',0],['？','',null]
+  ]);
+
+  /* ---------- Sound, Speech & 0.7x Slow Breakdown Engine ---------- */
+  let soundEnabled = true;
+  let audioCtx = null;
+  let isLevel2 = false;
+  let slowTimerIds = [];
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playChime(type = 'pop') {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const notes = type === 'correct'
+      ? [523.25, 659.25, 783.99, 1046.5]
+      : type === 'wrong'
+        ? [280, 220]
+        : [587.33];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type === 'wrong' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.085);
+      gain.gain.setValueAtTime(0.001, now + i * 0.085);
+      gain.gain.exponentialRampToValueAtTime(type === 'wrong' ? 0.1 : 0.14, now + i * 0.085 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + (type === 'correct' ? 0.35 : 0.18));
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.085);
+      osc.stop(now + i * 0.085 + 0.4);
+    });
+  }
+
+  function speakZh(text, rate = 0.85) {
+    if (!soundEnabled || !text) return;
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      utter.rate = rate;
+      utter.pitch = 1.08;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const zhVoice = voices.find(v => /zh[-_]CN/i.test(v.lang)) || voices.find(v => /zh/i.test(v.lang));
+      if (zhVoice) utter.voice = zhVoice;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function clearSlowTimers() {
+    slowTimerIds.forEach(id => clearTimeout(id));
+    slowTimerIds = [];
+    document.querySelectorAll('.slow-btn.playing').forEach(b => b.classList.remove('playing'));
+  }
+
+  // Syllable-by-syllable 0.7x slow breakdown sequences
+  const SLOW_SEQUENCES = {
+    s1: [['头', 'tóu'], ['发', 'fa'], ['头发', 'tóufa']],
+    s4: [['头', 'tóu'], ['发', 'fa'], ['乱了', 'luàn le'], ['头发乱了', 'tóufa luàn le']],
+    s5: [['梳', 'shū'], ['头发', 'tóufa'], ['梳头发', 'shū tóufa']],
+    s6: [['洗', 'xǐ'], ['头发', 'tóufa'], ['洗头发', 'xǐ tóufa']],
+    s7: [['吹', 'chuī'], ['头发', 'tóufa'], ['吹头发', 'chuī tóufa']],
+    s8: [['剪', 'jiǎn'], ['头发', 'tóufa'], ['剪头发', 'jiǎn tóufa']]
+  };
+
+  function playSlowBreakdown(key, btnEl) {
+    clearSlowTimers();
+    const seq = SLOW_SEQUENCES[key];
+    if (!seq) return;
+    btnEl.classList.add('playing');
+    const originalHTML = btnEl.dataset.orig || btnEl.innerHTML;
+    btnEl.dataset.orig = originalHTML;
+    let delay = 0;
+    seq.forEach(([zh, label], idx) => {
+      const id = setTimeout(() => {
+        btnEl.textContent = `🐢 ${label}`;
+        speakZh(zh, 0.7);
+      }, delay);
+      slowTimerIds.push(id);
+      delay += idx === seq.length - 1 ? 1400 : 1050;
+    });
+    const endId = setTimeout(() => {
+      btnEl.classList.remove('playing');
+      btnEl.innerHTML = originalHTML;
+    }, delay);
+    slowTimerIds.push(endId);
+  }
+
+  document.querySelectorAll('.slow-btn[data-slow]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playSlowBreakdown(btn.getAttribute('data-slow'), btn);
+    });
+  });
+
+  /* ---------- Confetti Burst ---------- */
+  const confettiCanvas = document.getElementById('confetti-canvas');
+  const cctx = confettiCanvas.getContext('2d');
+  let confettiPieces = [];
+  let confettiRaf = null;
+
+  function resizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeConfetti);
+  resizeConfetti();
+
+  function launchConfetti() {
+    const colors = ['#FF6B4A', '#FFD166', '#3FB9A6', '#4DA8DA', '#F06A98', '#8E5ED6'];
+    for (let i = 0; i < 65; i++) {
+      confettiPieces.push({
+        x: window.innerWidth * (0.25 + Math.random() * 0.5),
+        y: window.innerHeight * 0.35,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 12 - 4,
+        size: 6 + Math.random() * 8,
+        color: colors[i % colors.length],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        star: i % 2 === 0,
+        life: 1
+      });
+    }
+    if (!confettiRaf) tickConfetti();
+  }
+
+  function drawStar(ctx, x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+      const px = x + Math.cos(a) * r;
+      const py = y + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function tickConfetti() {
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiPieces = confettiPieces.filter(p => p.life > 0.02);
+    for (const p of confettiPieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.38;
+      p.rot += p.vrot;
+      p.life -= 0.014;
+      cctx.save();
+      cctx.globalAlpha = Math.max(0, p.life);
+      cctx.translate(p.x, p.y);
+      cctx.rotate((p.rot * Math.PI) / 180);
+      cctx.fillStyle = p.color;
+      if (p.star) drawStar(cctx, 0, 0, p.size);
+      else cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      cctx.restore();
+    }
+    if (confettiPieces.length > 0) confettiRaf = requestAnimationFrame(tickConfetti);
+    else { confettiRaf = null; cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+  }
+
+  /* ---------- Slide Navigation ---------- */
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides = slides.length;
+  const dotsWrap = document.getElementById('progress-dots');
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const pageInd = document.getElementById('page-indicator');
+  let current = 0;
+
+  slides.forEach((_, idx) => {
+    const b = document.createElement('button');
+    b.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+    b.setAttribute('aria-label', `第 ${idx + 1} 页`);
+    b.addEventListener('click', () => goSlide(idx));
+    dotsWrap.appendChild(b);
+  });
+
+  function getSlideSpeech(idx) {
+    const mapL1 = [
+      '今天学，头发！', '长头发，短头发', '黑头发，彩虹头发',
+      '头发乱了！', '梳头发！', '洗头发！', '吹头发！', '剪头发！',
+      '听一听，猜一猜！', '帮布布选发型！'
+    ];
+    const mapL2 = [
+      '今天学，头发！', '长头发，短头发', '黑头发，彩虹头发',
+      '早上起床，头发乱了！', '我梳头发。', '布布洗头发。', '妈妈帮我吹头发。', '头发长了，去剪头发。',
+      '看图猜一猜，他在干什么？', '帮布布选发型！'
+    ];
+    return isLevel2 ? mapL2[idx] : mapL1[idx];
+  }
+
+  function goSlide(idx, autoSpeak = false) {
+    if (idx < 0 || idx >= totalSlides) return;
+    clearSlowTimers();
+    slides[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    Array.from(dotsWrap.children).forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+      d.classList.toggle('done', i < current);
+    });
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === totalSlides - 1;
+    pageInd.textContent = `${current + 1} / ${totalSlides}`;
+    document.querySelectorAll('.compare-card').forEach(c => c.classList.remove('spotlight', 'dimmed'));
+    if (autoSpeak) speakZh(getSlideSpeech(current));
+  }
+
+  prevBtn.addEventListener('click', () => { playChime('pop'); goSlide(current - 1); });
+  nextBtn.addEventListener('click', () => { playChime('pop'); goSlide(current + 1); });
+  document.getElementById('btn-start').addEventListener('click', () => { playChime('pop'); goSlide(1, true); });
+
+  function bindCompare(leftId, rightId) {
+    const left = document.getElementById(leftId);
+    const right = document.getElementById(rightId);
+    const activate = (active, other) => {
+      active.classList.add('spotlight');
+      active.classList.remove('dimmed');
+      other.classList.remove('spotlight');
+      other.classList.add('dimmed');
+      playChime('pop');
+      speakZh(active.getAttribute('data-speak'));
+    };
+    left.addEventListener('click', () => activate(left, right));
+    right.addEventListener('click', () => activate(right, left));
+  }
+  bindCompare('s2-left', 's2-right');
+  bindCompare('s3-left', 's3-right');
+
+  document.querySelectorAll('.speakable[data-speak], .vocab-chip[data-speak]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playChime('pop');
+      speakZh(el.getAttribute('data-speak'));
+    });
+  });
+
+  /* ---------- Top Bar Toggles ---------- */
+  const btnLevel = document.getElementById('btn-level');
+  const levelLabel = document.getElementById('level-label');
+  const btnPinyin = document.getElementById('btn-pinyin');
+  const btnEn = document.getElementById('btn-en');
+  const btnSound = document.getElementById('btn-sound');
+  const soundIcon = document.getElementById('sound-icon');
+  const btnFull = document.getElementById('btn-full');
+
+  function toggleLevel() {
+    isLevel2 = !isLevel2;
+    document.body.classList.toggle('level-2', isLevel2);
+    document.body.classList.toggle('level-1', !isLevel2);
+    btnLevel.classList.toggle('adv', isLevel2);
+    levelLabel.textContent = isLevel2 ? '进阶 L2' : '基础 L1';
+    playChime('pop');
+  }
+  function togglePinyin() {
+    const hide = document.body.classList.toggle('hide-pinyin');
+    btnPinyin.classList.toggle('on', !hide);
+  }
+  function toggleEn() {
+    const hide = document.body.classList.toggle('hide-en');
+    btnEn.classList.toggle('on', !hide);
+  }
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    btnSound.classList.toggle('sound-on', soundEnabled);
+    soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+    if (!soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+  function toggleFullscreen() {
+    document.body.classList.toggle('focus-mode');
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (e) {}
+    btnFull.classList.toggle('on', document.body.classList.contains('focus-mode'));
+  }
+
+  btnLevel.addEventListener('click', toggleLevel);
+  btnPinyin.addEventListener('click', togglePinyin);
+  btnEn.addEventListener('click', toggleEn);
+  btnSound.addEventListener('click', toggleSound);
+  btnFull.addEventListener('click', toggleFullscreen);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (current < totalSlides - 1) { playChime('pop'); goSlide(current + 1); } }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); if (current > 0) { playChime('pop'); goSlide(current - 1); } }
+    else if (e.key === 'l' || e.key === 'L') toggleLevel();
+    else if (e.key === 'p' || e.key === 'P') togglePinyin();
+    else if (e.key === 'e' || e.key === 'E') toggleEn();
+    else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    else if (e.key === ' ') {
+      e.preventDefault();
+      if (current === 9) speakBuilderSentence();
+      else speakZh(getSlideSpeech(current));
+    }
+  });
+
+  /* ---------- Slide 9: Quiz + Pure Listening Mode ---------- */
+  const QUIZ_DATA = [
+    {
+      id: 0, label: '第 1 题',
+      hairColor: 'purple', hairStyle: 'curly', action: 'wash', mood: 'laugh',
+      answer: 'wash', answerZh: '洗头发',
+      options: [
+        { key: 'wash', text: '洗头发', en: 'wash', hairColor: 'purple', hairStyle: 'curly', mood: 'laugh', ruby: [['洗','xǐ',3],['头','tóu',2],['发','fa',0]] },
+        { key: 'comb', text: '梳头发', en: 'comb', hairColor: 'purple', hairStyle: 'curly', mood: 'happy', ruby: [['梳','shū',1],['头','tóu',2],['发','fa',0]] }
+      ]
+    },
+    {
+      id: 1, label: '第 2 题',
+      hairColor: 'yellow', hairStyle: 'long', action: 'blow', mood: 'excited',
+      answer: 'blow', answerZh: '吹头发',
+      options: [
+        { key: 'cut', text: '剪头发', en: 'cut', hairColor: 'yellow', hairStyle: 'short', mood: 'happy', ruby: [['剪','jiǎn',3],['头','tóu',2],['发','fa',0]] },
+        { key: 'blow', text: '吹头发', en: 'blow', hairColor: 'yellow', hairStyle: 'long', mood: 'excited', ruby: [['吹','chuī',1],['头','tóu',2],['发','fa',0]] }
+      ]
+    },
+    {
+      id: 2, label: '第 3 题',
+      hairColor: 'pink', hairStyle: 'short', action: 'cut', mood: 'happy',
+      answer: 'cut', answerZh: '剪头发',
+      options: [
+        { key: 'cut', text: '剪头发', en: 'cut', hairColor: 'pink', hairStyle: 'short', mood: 'happy', ruby: [['剪','jiǎn',3],['头','tóu',2],['发','fa',0]] },
+        { key: 'wash', text: '洗头发', en: 'wash', hairColor: 'pink', hairStyle: 'curly', mood: 'laugh', ruby: [['洗','xǐ',3],['头','tóu',2],['发','fa',0]] }
+      ]
+    }
+  ];
+
+  let quizIdx = 0;
+  let listenMode = false;
+  const quizSolved = new Set();
+
+  const btnListenMode = document.getElementById('btn-listen-mode');
+  btnListenMode.addEventListener('click', () => {
+    listenMode = !listenMode;
+    btnListenMode.classList.toggle('on', listenMode);
+    renderQuiz();
+    if (listenMode) speakZh(QUIZ_DATA[quizIdx].answerZh, 0.78);
+  });
+
+  function renderQuiz() {
+    const q = QUIZ_DATA[quizIdx];
+    const tabsEl = document.getElementById('quiz-tabs');
+    tabsEl.innerHTML = '';
+    QUIZ_DATA.forEach((item, idx) => {
+      const tb = document.createElement('button');
+      tb.className = 'quiz-tab' + (idx === quizIdx ? ' active' : '') + (quizSolved.has(idx) ? ' solved' : '');
+      tb.textContent = quizSolved.has(idx) ? `✓ ${item.label}` : item.label;
+      tb.addEventListener('click', () => {
+        quizIdx = idx;
+        renderQuiz();
+        if (listenMode) speakZh(QUIZ_DATA[quizIdx].answerZh, 0.78);
+      });
+      tabsEl.appendChild(tb);
+    });
+
+    const body = document.getElementById('quiz-body');
+    const promptWrap = document.getElementById('s9-prompt-wrap');
+
+    if (listenMode) {
+      // Listening mode: hide action words, play sound, pick the matching picture!
+      promptWrap.style.display = 'none';
+      const solved = quizSolved.has(quizIdx);
+      body.innerHTML = `
+        <button class="listen-play-btn" id="listen-replay-btn">🔊 听声音，选正确的图 · Listen &amp; Pick</button>
+        <div class="listen-pic-grid" id="listen-pic-grid"></div>
+        <div class="quiz-feedback" id="quiz-feedback">${solved ? `<span>⭐ 揭晓答案：${q.answerZh}！</span>` : ''}</div>`;
+      document.getElementById('listen-replay-btn').addEventListener('click', () => {
+        speakZh(q.answerZh, 0.75);
+      });
+      const picGrid = document.getElementById('listen-pic-grid');
+      const fbEl = document.getElementById('quiz-feedback');
+      q.options.forEach(opt => {
+        const card = document.createElement('button');
+        card.className = 'listen-pic-card' + (solved && opt.key === q.answer ? ' correct' : '');
+        card.innerHTML = `
+          ${renderBubuSVG({ hairColor: opt.hairColor, hairStyle: opt.hairStyle, action: opt.key, mood: opt.mood, className: 'listen-pic-svg' })}
+          <div class="listen-label" style="font-size:20px; font-weight:900; color:var(--teal);">${solved && opt.key === q.answer ? ruby(opt.ruby) : '❓'}</div>`;
+        card.addEventListener('click', () => {
+          if (opt.key === q.answer) {
+            quizSolved.add(quizIdx);
+            card.classList.add('correct');
+            card.querySelector('.listen-label').innerHTML = ruby(opt.ruby);
+            playChime('correct');
+            launchConfetti();
+            speakZh(`太棒了！是${opt.text}！`);
+            fbEl.innerHTML = `<span>⭐ 太棒了！答案是「${opt.text}」！</span>` + (quizIdx < QUIZ_DATA.length - 1
+              ? `<button class="quiz-next-btn" id="quiz-next-inline">下一题 →</button>`
+              : `<span style="color:var(--mint);">全部通关！</span>`);
+            const ni = document.getElementById('quiz-next-inline');
+            if (ni) ni.addEventListener('click', () => { quizIdx++; renderQuiz(); speakZh(QUIZ_DATA[quizIdx].answerZh, 0.78); });
+            Array.from(tabsEl.children).forEach((tb, i) => {
+              if (quizSolved.has(i)) { tb.classList.add('solved'); tb.textContent = `✓ ${QUIZ_DATA[i].label}`; }
+            });
+          } else {
+            card.classList.remove('wrong');
+            void card.offsetWidth;
+            card.classList.add('wrong');
+            playChime('wrong');
+            speakZh('再听听看哦！', 0.8);
+            fbEl.innerHTML = `<span>👂 再听听看哦！Listen again!</span>`;
+          }
+        });
+        picGrid.appendChild(card);
+      });
+    } else {
+      // Classic mode: look at picture & choose Chinese word
+      promptWrap.style.display = 'inline-flex';
+      body.innerHTML = `
+        <div class="quiz-classic-grid">
+          <div class="quiz-visual">${renderBubuSVG({ hairColor: q.hairColor, hairStyle: q.hairStyle, action: q.action, mood: q.mood, className: 'quiz-svg' })}</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+          </div>
+        </div>`;
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn' + (quizSolved.has(quizIdx) && opt.key === q.answer ? ' correct' : '');
+        btn.innerHTML = `<div>${ruby(opt.ruby)}</div><span class="kw-badge">${opt.en}</span>`;
+        btn.addEventListener('click', () => {
+          if (opt.key === q.answer) {
+            btn.classList.add('correct');
+            quizSolved.add(quizIdx);
+            playChime('correct');
+            launchConfetti();
+            speakZh(`太棒了！他在${opt.text}！`);
+            fbEl.innerHTML = `<span>⭐ 太棒了！答对啦！</span>` + (quizIdx < QUIZ_DATA.length - 1
+              ? `<button class="quiz-next-btn" id="quiz-next-inline">下一题 →</button>`
+              : `<span style="color:var(--mint);">全部通关！</span>`);
+            const ni = document.getElementById('quiz-next-inline');
+            if (ni) ni.addEventListener('click', () => { quizIdx++; renderQuiz(); });
+            Array.from(tabsEl.children).forEach((tb, i) => {
+              if (quizSolved.has(i)) { tb.classList.add('solved'); tb.textContent = `✓ ${QUIZ_DATA[i].label}`; }
+            });
+          } else {
+            btn.classList.remove('wrong');
+            void btn.offsetWidth;
+            btn.classList.add('wrong');
+            playChime('wrong');
+            speakZh('再试试看哦！');
+            fbEl.innerHTML = `<span>😊 再试试看哦！Try again!</span>`;
+          }
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+  }
+  renderQuiz();
+
+  /* ---------- Slide 10: Interactive Builder + Listening Missions ---------- */
+  const BUILD_COLORS = [
+    { key: 'black',   zh: '黑',   swatch: '#2B2625', en: 'black',   ruby: [['黑','hēi',1]] },
+    { key: 'yellow',  zh: '黄',   swatch: '#F4BE20', en: 'yellow',  ruby: [['黄','huáng',2]] },
+    { key: 'pink',    zh: '粉',   swatch: '#F06A98', en: 'pink',    ruby: [['粉','fěn',3]] },
+    { key: 'purple',  zh: '紫',   swatch: '#8E5ED6', en: 'purple',  ruby: [['紫','zǐ',3]] },
+    { key: 'rainbow', zh: '彩虹', swatch: 'linear-gradient(135deg,#FF595E,#FFCA3A,#69C967,#38A3E8,#9B6EF3)', en: 'rainbow', ruby: [['彩','cǎi',3],['虹','hóng',2]] }
+  ];
+  const BUILD_STYLES = [
+    { key: 'long',  zh: '长',   en: 'long',  ruby: [['长','cháng',2]] },
+    { key: 'short', zh: '短',   en: 'short', ruby: [['短','duǎn',3]] },
+    { key: 'curly', zh: '卷',   en: 'curly', ruby: [['卷','juǎn',3]] },
+    { key: 'messy', zh: '炸毛', en: 'messy', ruby: [['炸','zhà',4],['毛','máo',2]] }
+  ];
+  const BUILD_ACTIONS = [
+    { key: 'wash', zh: '洗', icon: '🫧', en: 'washing',     ruby: [['洗','xǐ',3]] },
+    { key: 'comb', zh: '梳', icon: '🪮', en: 'combing',     ruby: [['梳','shū',1]] },
+    { key: 'blow', zh: '吹', icon: '💨', en: 'blow-drying', ruby: [['吹','chuī',1]] },
+    { key: 'cut',  zh: '剪', icon: '✂️', en: 'cutting',     ruby: [['剪','jiǎn',3]] }
+  ];
+
+  const MISSIONS = [
+    { color: 'pink',    style: 'long',  action: 'blow', label: '粉色 + 长头发 + 吹头发', speak: '帮布布变成，粉色，长头发，吹头发！' },
+    { color: 'rainbow', style: 'curly', action: 'wash', label: '彩虹 + 卷头发 + 洗头发', speak: '帮布布变成，彩虹，卷头发，洗头发！' },
+    { color: 'yellow',  style: 'short', action: 'cut',  label: '黄色 + 短头发 + 剪头发', speak: '帮布布变成，黄色，短头发，剪头发！' },
+    { color: 'purple',  style: 'messy', action: 'comb', label: '紫色 + 炸毛 + 梳头发',   speak: '帮布布变成，紫色，炸毛头发，梳头发！' }
+  ];
+
+  const bState = { color: 'rainbow', style: 'curly', action: 'wash' };
+  let missionOpen = false;
+  let missionIdx = 0;
+
+  const btnMission = document.getElementById('btn-mission');
+  const missionCard = document.getElementById('mission-card');
+  const missionText = document.getElementById('mission-text');
+  const missionMsg = document.getElementById('mission-msg');
+
+  function renderMission() {
+    const m = MISSIONS[missionIdx];
+    missionText.innerHTML = `<span>🎯 任务 ${missionIdx + 1}/${MISSIONS.length}：</span><strong>${m.label}</strong>`;
+    missionMsg.textContent = '';
+    missionMsg.className = 'mission-msg';
+  }
+
+  btnMission.addEventListener('click', () => {
+    missionOpen = !missionOpen;
+    btnMission.classList.toggle('on', missionOpen);
+    missionCard.classList.toggle('show', missionOpen);
+    if (missionOpen) {
+      renderMission();
+      speakZh(MISSIONS[missionIdx].speak, 0.78);
+    }
+  });
+
+  document.getElementById('btn-mission-speak').addEventListener('click', () => {
+    speakZh(MISSIONS[missionIdx].speak, 0.75);
+  });
+
+  document.getElementById('btn-mission-next').addEventListener('click', () => {
+    missionIdx = (missionIdx + 1) % MISSIONS.length;
+    renderMission();
+    speakZh(MISSIONS[missionIdx].speak, 0.78);
+  });
+
+  document.getElementById('btn-mission-check').addEventListener('click', () => {
+    const m = MISSIONS[missionIdx];
+    if (bState.color === m.color && bState.style === m.style && bState.action === m.action) {
+      missionMsg.textContent = '🎉 任务完成！太棒了！';
+      missionMsg.className = 'mission-msg ok';
+      playChime('correct');
+      launchConfetti();
+      speakZh('任务完成！太棒了！');
+    } else {
+      const diffs = [];
+      if (bState.color !== m.color) diffs.push('颜色');
+      if (bState.style !== m.style) diffs.push('造型');
+      if (bState.action !== m.action) diffs.push('动作');
+      missionMsg.textContent = `再检查一下：${diffs.join('、')} 😊`;
+      missionMsg.className = 'mission-msg';
+      playChime('wrong');
+      speakZh(`再检查一下${diffs.join('和')}哦！`);
+    }
+  });
+
+  function getBuilderText() {
+    const c = BUILD_COLORS.find(x => x.key === bState.color);
+    const s = BUILD_STYLES.find(x => x.key === bState.style);
+    const a = BUILD_ACTIONS.find(x => x.key === bState.action);
+    return {
+      c, s, a,
+      zh: `布布有${c.zh}${s.zh}头发，他在${a.zh}头发！`,
+      en: `Bubu has ${c.en} ${s.en} hair, he is ${a.en} his hair!`
+    };
+  }
+
+  function speakBuilderSentence() {
+    speakZh(getBuilderText().zh, isLevel2 ? 0.85 : 0.78);
+  }
+
+  function renderBuilder() {
+    const { c, s, a, en } = getBuilderText();
+    const moodMap = { wash: 'laugh', comb: 'happy', blow: 'excited', cut: 'happy' };
+    document.getElementById('builder-art').innerHTML = renderBubuSVG({
+      hairColor: bState.color, hairStyle: bState.style, action: bState.action,
+      mood: moodMap[bState.action] || 'happy', className: 'builder-svg'
+    });
+    document.getElementById('builder-preview-tag').textContent = `${c.zh}${s.zh}头发 · ${a.icon} ${a.zh}头发`;
+
+    const cWrap = document.getElementById('picker-color');
+    cWrap.innerHTML = '';
+    BUILD_COLORS.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (bState.color === item.key ? ' active' : '');
+      btn.innerHTML = `<span class="swatch" style="background:${item.swatch}"></span>${item.zh}`;
+      btn.addEventListener('click', () => { bState.color = item.key; playChime('pop'); renderBuilder(); speakZh(`${item.zh}色`, 0.8); });
+      cWrap.appendChild(btn);
+    });
+
+    const sWrap = document.getElementById('picker-style');
+    sWrap.innerHTML = '';
+    BUILD_STYLES.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (bState.style === item.key ? ' active' : '');
+      btn.textContent = item.zh;
+      btn.addEventListener('click', () => { bState.style = item.key; playChime('pop'); renderBuilder(); speakZh(`${item.zh}头发`, 0.8); });
+      sWrap.appendChild(btn);
+    });
+
+    const aWrap = document.getElementById('picker-action');
+    aWrap.innerHTML = '';
+    BUILD_ACTIONS.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (bState.action === item.key ? ' active' : '');
+      btn.textContent = `${item.icon} ${item.zh}`;
+      btn.addEventListener('click', () => { bState.action = item.key; playChime('pop'); renderBuilder(); speakZh(`${item.zh}头发`, 0.8); });
+      aWrap.appendChild(btn);
+    });
+
+    const sentenceRuby = [
+      ['布','bù',4],['布','bu',0],['有','yǒu',3],
+      ...c.ruby, ...s.ruby,
+      ['头','tóu',2],['发','fa',0],['，','',null],
+      ['他','tā',1],['在','zài',4],
+      ...a.ruby,
+      ['头','tóu',2],['发','fa',0],['！','',null]
+    ];
+    document.getElementById('builder-sentence').innerHTML = `<span>${ruby(sentenceRuby)}</span><span class="speaker-icon">🔊</span>`;
+    document.getElementById('builder-en').textContent = en;
+  }
+
+  document.getElementById('builder-sentence-bar').addEventListener('click', () => {
+    playChime('pop');
+    speakBuilderSentence();
+  });
+
+  document.getElementById('btn-random').addEventListener('click', () => {
+    bState.color = BUILD_COLORS[Math.floor(Math.random() * BUILD_COLORS.length)].key;
+    bState.style = BUILD_STYLES[Math.floor(Math.random() * BUILD_STYLES.length)].key;
+    bState.action = BUILD_ACTIONS[Math.floor(Math.random() * BUILD_ACTIONS.length)].key;
+    playChime('correct');
+    launchConfetti();
+    renderBuilder();
+    speakBuilderSentence();
+  });
+
+  renderBuilder();
+  goSlide(0);
+})();
+</script>
+</body>
+</html>
